@@ -35,4 +35,9 @@ return [
         ],
     ],
 
+    'google' => [
+        'application_name' => env('GOOGLE_APPLICATION_NAME', 'Laravel Moving Average Calculator'),
+        'service_account_path' => env('GOOGLE_SERVICE_ACCOUNT_PATH'),
+    ],
+
 ];
