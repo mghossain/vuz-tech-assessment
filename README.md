@@ -1,59 +1,77 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Moving Average Calculator for Google Sheets
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+A Laravel application that calculates moving averages for website visitor data stored in Google Sheets using batch processing for scalability and fault tolerance.
 
-## About Laravel
+## Quick Start
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+```bash
+# Install dependencies
+composer setup
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+# Configure Google Sheets credentials
+cp .env.example .env
+# Set GOOGLE_SERVICE_ACCOUNT_PATH in .env
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+# Calculate moving averages (default 7-day window)
+php artisan moving-average:compute {spreadsheet_id}
 
-## Learning Laravel
+# Or with custom window size
+php artisan moving-average:compute {spreadsheet_id} --window=30
+```
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+## Documentation
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+This project has comprehensive documentation for different audiences:
 
-## Laravel Sponsors
+### 📊 For Business Users & Product Managers
+**→ [Business Documentation](docs/BUSINESS.md)**
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+Read this if you want to understand:
+- What the application does and why it's useful
+- Real-world use cases (Marketing, E-commerce, SaaS)
+- How to use the application (step-by-step guide)
+- How moving averages work and when to use them
+- How to schedule automated calculations
 
-### Premium Partners
+### 🔧 For Developers & Technical Teams
+**→ [Technical Documentation](docs/TECHNICAL.md)**
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+Read this if you want to understand:
+- System architecture and design decisions
+- Complete API reference for all components
+- Batch processing strategy and resumability
+- Error handling and troubleshooting
+- Performance optimization details
+- How to extend and customize the application
 
-## Contributing
+## Requirements
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+- PHP 8.2+
+- Composer
+- Google Cloud Service Account with Google Sheets API access
+- Laravel 12.0
 
-## Code of Conduct
+## Key Features
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+- ✅ Batch processing (handles sheets with 100,000+ rows)
+- ✅ Resumable on failure (continues from last processed row)
+- ✅ Configurable window size (3-day, 7-day, 30-day, etc.)
+- ✅ Automatic retry with exponential backoff
+- ✅ Support for 12 date formats
+- ✅ Comprehensive error handling and logging
+- ✅ 32 passing tests (100% coverage of core logic)
 
-## Security Vulnerabilities
+## Testing
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+```bash
+# Run all tests
+php artisan test
+
+# Run specific test suite
+php artisan test tests/Unit
+php artisan test tests/Feature
+```
 
 ## License
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+This project is built with [Laravel](https://laravel.com), which is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
