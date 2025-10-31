@@ -29,7 +29,7 @@ class GoogleSheetsService
         $client = new Client;
         $client->setApplicationName(config('services.google.application_name'));
         $client->setScopes([Sheets::SPREADSHEETS]);
-        $client->setAuthConfig(storage_path('app/'.config('services.google.service_account_path')));
+        $client->setAuthConfig(storage_path(config('services.google.service_account_path')));
 
         return new Sheets($client);
     }

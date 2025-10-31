@@ -3,6 +3,7 @@
 namespace App\Console\Commands;
 
 use App\Jobs\ComputeMovingAverage;
+use Exception;
 use Illuminate\Console\Command;
 
 class ComputeMovingAverageCommand extends Command
@@ -25,8 +26,8 @@ class ComputeMovingAverageCommand extends Command
         }
 
         $this->info('Dispatching moving average calculation job...');
-        $this->info("Spreadsheet ID: {$spreadsheetId}");
-        $this->info("Window Size: {$windowSize}");
+        $this->info("Spreadsheet ID: $spreadsheetId");
+        $this->info("Window Size: $windowSize");
 
         try {
             ComputeMovingAverage::dispatch($spreadsheetId, $windowSize);
@@ -34,7 +35,7 @@ class ComputeMovingAverageCommand extends Command
             $this->info('Job dispatched successfully!');
 
             return self::SUCCESS;
-        } catch (\Exception $e) {
+        } catch (Exception $e) {
             $this->error("Failed to dispatch job: {$e->getMessage()}");
 
             return self::FAILURE;
