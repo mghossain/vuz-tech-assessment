@@ -4,14 +4,21 @@ A Laravel application that calculates moving averages for website visitor data s
 
 ## Quick Start
 
+### Installation
+1. ✅ Install dependencies: `composer install`
+2. ✅ Copy environment file: `cp .env.example .env`
+3. ✅ Generate app key: `php artisan key:generate`
+4. ✅ Create Google service account
+5. ✅ Download service account JSON key
+6. ✅ Set `GOOGLE_SERVICE_ACCOUNT_PATH` in `.env`
+7. ✅ Share spreadsheet with service account email
+8. ✅ Create DB
+9. ✅ Run migrations: `php artisan migrate`
+10. ✅ Run tests: `php artisan test`
+11. ✅ For database queue: Start worker `php artisan queue:work`
+
+### Commands
 ```bash
-# Install dependencies
-composer setup
-
-# Configure Google Sheets credentials
-cp .env.example .env
-# Set GOOGLE_SERVICE_ACCOUNT_PATH in .env
-
 # Calculate moving averages (default 7-day window)
 php artisan moving-average:compute {spreadsheet_id}
 
